@@ -1,0 +1,67 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5>📝 Detail Riwayat</h5>
+  </div>
+  <div class="card-body">
+    <p><strong>Pengguna:</strong> {{ riwayat.nama_pengguna }}</p>
+    <p><strong>Tanggal:</strong> 
+      {{ riwayat.tanggal.strftime('%d %B %Y %H:%M') if riwayat.tanggal.__class__.__name__ == 'datetime' else riwayat.tanggal }}
+    </p>
+    <p><strong>Kategori Produk:</strong> {{ riwayat.pilihan_kategori_produk }}</p>
+    <p><strong>Jenis Kulit:</strong> {{ riwayat.pilihan_jenis_kulit }}</p>
+    <p><strong>Warna Kulit:</strong> {{ riwayat.pilihan_warna_kulit }}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header bg-secondary text-white">
+    <h6>🎯 Detail Rekomendasi</h6>
+  </div>
+  <div class="card-body">
+    {% if rekomendasi %}
+    <table class="table table-bordered table-sm">
+      <thead class="table-light">
+        <tr>
+          <th>No</th>
+          <th>Merek</th>
+          <th>Kategori Produk</th>
+          <th>Jenis Kulit</th>
+          <th>Warna Kulit</th>
+          <th>Varian Produk</th>
+          <th>Hasil Akhir</th>
+          <th>Tekstur</th>
+          <th>Undertone</th>
+          <th>Harga</th>
+          <th>Terjual/Bulan</th>
+          <th>Skor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rekomendasi %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.merek }}</td>
+          <td>{{ r.kategori_produk }}</td>
+          <td>{{ r.jenis_kulit }}</td>
+          <td>{{ r.warna_kulit }}</td>
+          <td>{{ r.varian_produk }}</td>
+          <td>{{ r.hasil_akhir }}</td>
+          <td>{{ r.tekstur }}</td>
+          <td>{{ r.undertone }}</td>
+          <td>Rp{{ "{:,.0f}".format(r.harga|int).replace(",", ".") }}</td>
+          <td>{{ r.terjual_per_bulan }}</td>
+          <td>{{ "%.2f"|format(r.skor) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-info">Tidak ada data rekomendasi untuk riwayat ini.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

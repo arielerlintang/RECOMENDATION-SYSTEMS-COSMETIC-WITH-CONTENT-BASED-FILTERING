@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="bg-light-pink py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-pink animate-fade-in">Tentang Kami</h1>
+      <p class="text-muted">Kenali lebih dekat Toko Kosmetik Rahmad Jaya II</p>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0 animate-slide-left" data-aos="fade-up">
+        <img src="{{ url_for('static', filename='img/toko.jpeg') }}" alt="Toko Kosmetik" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6 animate-slide-right" data-aos="fade-up">
+        <h2 class="fw-semibold text-pink">Toko Kosmetik Rahmad Jaya 2</h2>
+        <p class="text-muted">Kami adalah toko kosmetik terpercaya yang menyediakan berbagai produk kecantikan seperti skincare, makeup, body care, dan parfum dari brand lokal hingga internasional. Dengan pelayanan ramah dan konsultasi gratis, kami siap membantu Anda tampil lebih percaya diri.</p>
+
+        <div class="mb-2" data-aos="fade-up">
+          <i class="bi bi-geo-alt-fill text-pink"></i>
+          <span class="text-muted">Ruko Plaza Ciputat, Jl. Dewi Sartika Blok D No.7, Cipayung, Kec. Ciputat, Kota Tangerang Selatan, Banten 15411, Indonesia</span>
+        </div>
+
+        <div class="mb-2" data-aos="fade-up">
+          <i class="bi bi-whatsapp text-success"></i>
+          <a href="https://wa.me/ 0878-8211-5791" class="text-decoration-none text-dark"> 0878-8211-5791</a>
+        </div>
+
+        <div class="mt-4" data-aos="fade-up">
+          <a href="{{ url_for('rekomendasi') }}" class="btn btn-pink">Cek Rekomendasi Produk <i class="bi bi-arrow-right-circle ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

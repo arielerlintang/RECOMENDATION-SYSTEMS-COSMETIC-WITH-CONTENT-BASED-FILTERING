@@ -1,0 +1,52 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h6>Data Rekomendasi</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="tabelku">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Merek</th>
+                        <th>Kategori Produk</th>
+                        <th>Jenis Kulit</th>
+                        <th>Warna Kulit</th>
+                        <th>Varian Produk</th>
+                        <th>Hasil Akhir</th>
+                        <th>Tekstur</th>
+                        <th>Undertone</th>
+                        <th>Harga</th>
+                        <th>Terjual per Bulan</th>
+                        <th>Opsi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in data %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ r['merek'] }}</td>
+                        <td>{{ r['kategori_produk'] }}</td>
+                        <td>{{ r['jenis_kulit'] }}</td>
+                        <td>{{ r['warna_kulit'] }}</td>
+                        <td>{{ r['varian_produk'] }}</td>
+                        <td>{{ r['hasil_akhir'] }}</td>
+                        <td>{{ r['tekstur'] }}</td>
+                        <td>{{ r['undertone'] }}</td>
+                        <td>{{ r['harga'] }}</td>
+                        <td>{{ r['terjual_per_bulan'] }}</td>
+                        <td nowrap="nowrap">
+                            <a href="{{ url_for('admin_rekomendasi_ubah', id=r['id_rekomendasi'])}}" class="btn btn-warning btn-sm">Ubah</a>
+                            <a href="{{ url_for('admin_rekomendasi_hapus', id=r['id_rekomendasi'])}}" class="btn btn-danger btn-sm" onclick="return confirm('Anda Yakin?')">Hapus</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <a href="{{ url_for('admin_rekomendasi_tambah') }}" class="btn btn-primary mt-3">Tambah</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

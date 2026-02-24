@@ -1,0 +1,91 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div  id="carouselExampleIndicators" class="carousel slide custom-carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://s3.cosmopolitan.co.id/astri-op-produk-mata-dg-efek-tatoo_57_20210511141141pQ6tqz.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://a.storyblok.com/f/285042/56808b0979/smink-1024x591.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="https://s3.cosmopolitan.co.id/1681034498.webp" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+<!-- Tentang -->
+<div class="bg-light-pink py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h1 class="fw-bold text-pink animate-fade-in">Tentang Kami</h1>
+      <p class="text-muted">Kenali lebih dekat Toko Kosmetik Rahmad Jaya II</p>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0 animate-slide-left" data-aos="fade-up">
+        <img src="{{ url_for('static', filename='img/toko.jpeg') }}" alt="Toko Kosmetik" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6 animate-slide-right" data-aos="fade-up">
+        <h2 class="fw-semibold text-pink">Toko Kosmetik Rahmad Jaya 2</h2>
+        <p class="text-muted">Kami adalah toko kosmetik terpercaya yang menyediakan berbagai produk kecantikan seperti skincare, makeup, body care, dan parfum dari brand lokal hingga internasional. Dengan pelayanan ramah dan konsultasi gratis, kami siap membantu Anda tampil lebih percaya diri.</p>
+
+        <div class="mb-2" data-aos="fade-up">
+          <i class="bi bi-geo-alt-fill text-pink"></i>
+          <span class="text-muted">Ruko Plaza Ciputat, Jl. Dewi Sartika Blok D No.7, Cipayung, Kec. Ciputat, Kota Tangerang Selatan, Banten 15411, Indonesia</span>
+        </div>
+
+        <div class="mb-2" data-aos="fade-up">
+          <i class="bi bi-whatsapp text-success"></i>
+          <a href="https://wa.me/ 0878-8211-5791" class="text-decoration-none text-dark"> 0878-8211-5791</a>
+        </div>
+
+        <div class="mt-4" data-aos="fade-up">
+          <a href="{{ url_for('rekomendasi') }}" class="btn btn-pink">Cek Rekomendasi Produk <i class="bi bi-arrow-right-circle ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Rekomendasi -->
+<section class="py-5 bg-light-pink text-center">
+  <div class="container">
+    <h2 class="fw-bold text-pink mb-3" data-aos="fade-up">💄 Periksakan Rekomendasi Kosmetik Anda</h2>
+    <p class="text-muted mb-4" data-aos="fade-up">Temukan produk kecantikan yang cocok berdasarkan jenis dan warna kulitmu!</p>
+
+    <a href="{{ url_for('rekomendasi') }}" class="btn btn-pink px-4 py-2 fs-5 mb-5" data-aos="fade-up">
+      Cek Sekarang <i class="bi bi-arrow-right-circle ms-2"></i>
+    </a>
+
+    <!-- 3 Foto di Bawah Button -->
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4 col-sm-6" data-aos="fade-up">
+        <img src="https://s3.cosmopolitan.co.id/1681034498.webp" alt="Produk 1" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up">
+        <img src="https://a.storyblok.com/f/285042/56808b0979/smink-1024x591.jpg" alt="Produk 2" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-md-4 col-sm-6" data-aos="fade-up">
+        <img src="https://s3.cosmopolitan.co.id/astri-op-produk-mata-dg-efek-tatoo_57_20210511141141pQ6tqz.jpg" alt="Produk 3" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

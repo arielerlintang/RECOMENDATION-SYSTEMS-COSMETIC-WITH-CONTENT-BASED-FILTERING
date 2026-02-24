@@ -1,0 +1,42 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="card-header bg-primary"><h6 class="text-white">Tambah Pengguna</h6></div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>Nama</label>
+                <input type="text" name="nama" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>No Whatsapp</label>
+                <input type="text" name="no_wa" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>Alamat</label>
+                <textarea class="form-control" name="alamat"></textarea>
+            </div>
+            <div class="mb-3">
+                <label>Jenis</label>
+                <select class="form-control" name="jenis">
+                    <option value="remaja">remaja</option>
+                    <option value="dewasa">dewasa</option>
+                    <option value="anak">anak</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Simpan</button>
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}

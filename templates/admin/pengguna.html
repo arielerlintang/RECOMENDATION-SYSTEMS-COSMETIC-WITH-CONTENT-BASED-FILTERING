@@ -1,0 +1,47 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+
+<div class="card">
+    <div class="card-header bg-primary text white">
+        <h6>Data Pengguna</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-boarderd table-boarderd" id="tabelku">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Nama</th>
+                    <th>Whatsapp</th>
+                    <th>Alamat</th>
+                    <th>Jenis</th>
+                    <th>Opsi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in data %}
+                <tr>
+                    <td>{{loop.index}}</td>
+                    <td>{{ r ['username'] }}</td>
+                    <td>{{ r['password'] }}</td>
+                    <td>{{ r['nama'] }}</td>
+                    <td>{{ r['no_wa'] }}</td>
+                    <td>{{ r['alamat'] }}</td>
+                    <td>{{ r['jenis'] }}</td>
+                    <td>
+                         <a href="{{ url_for('admin_pengguna_ubah', id=r['id_pengguna'])}}" class="btn btn-warning" >Ubah</a>
+                         
+                        <a href="{{ url_for('admin_pengguna_hapus', id=r['id_pengguna'])}}" class="btn btn-danger" onclick="return confirm('Anda Yakin ? ')">Hapus</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+        <a href="{{ url_for('admin_pengguna_tambah') }}" class="btn btn-primary">Tambah</a>
+    </div>
+    </div>
+</div>
+{% endblock %}

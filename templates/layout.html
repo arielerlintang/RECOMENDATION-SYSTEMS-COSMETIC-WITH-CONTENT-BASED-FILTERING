@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Tambahan style untuk warna pink -->
+  <style>
+    .btn-pink {
+      background-color: #ff69b4;
+      border-color: #ff69b4;
+    }
+
+    .btn-pink:hover {
+      background-color: #ff85c1;
+      border-color: #ff85c1;
+    }
+
+    .btn-outline-pink {
+      border: 1px solid #ff69b4;
+      background-color: transparent;
+    }
+
+    .btn-outline-pink:hover {
+      background-color: #ff69b4;
+      color: white !important;
+    }
+
+    .text-pink {
+      color: #ff69b4;
+    }
+
+
+    .bg-light-pink {
+      background-color: #ffe6f0;
+    }
+
+
+    a.text-dark:hover {
+      color: #ff69b4;
+      text-decoration: underline;
+    }
+
+    .footer-custom {
+      background-color: #d94f86;
+      /* pink tua yang elegan */
+      color: white;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-custom a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-custom a:hover {
+      color: #ffe6f0;
+    }
+
+    .custom-carousel {
+      max-width: 1000px;
+      /* Atur sesuai kebutuhan, misal: 600px, 700px, dst */
+      margin: 0 auto;
+      /* Tengah secara horizontal */
+      border-radius: 10px;
+      /* Opsional: sudut membulat */
+      overflow: hidden;
+      /* Supaya gambar mengikuti radius */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      /* Opsional: efek bayangan */
+    }
+
+    .custom-carousel img {
+      height: 500px;
+      /* Atur tinggi gambar */
+      object-fit: cover;
+      /* Agar gambar tetap rapi */
+    }
+  </style>
+
+  <title>Website Rekomendasi Kosmetik</title>
+</head>
+
+<body>
+
+  <!-- Menu -->
+  <nav class="navbar navbar-expand-lg navbar-white bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-pink" href="#index.php">Toko Kosmetik Rahmad Jaya II</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{{ url_for('beranda') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('tentang') }}">Tentang</a>
+          </li>
+
+          {% if session['pengguna'] %}
+          <!-- Jika pengguna sudah login -->
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('rekomendasi') }}">Periksa Rekomendasi</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url_for('riwayat') }}">Riwayat</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="btn btn-pink text-white dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i> {{ session['pengguna']['nama'] }}
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{{ url_for('profil') }}">Profil</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('logout') }}">Log Out</a></li>
+            </ul>
+          </li>
+
+          {% else %}
+          <!-- Jika belum login -->
+          <li class="nav-item">
+            <a class="btn btn-pink text-white me-2" href="{{ url_for('register') }}">Registrasi</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-pink text-pink" href="{{ url_for('login') }}">Login</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+      {% if category == 'success' %}
+      <strong>Sukses!</strong>
+      {% elif category == 'danger' %}
+      <strong>Gagal!</strong>
+      {% else %}
+      <strong>Info:</strong>
+      {% endif %}
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endwith %}
+  {% block content %}
+
+
+  {% endblock %}
+
+
+  <!-- Footer -->
+  <footer class="footer-custom text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2025 <strong>Toko Kosmetik Rahmad Jaya II</strong> — Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.js') }}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+  AOS.init();
+</script>
+</body>
+
+</html>

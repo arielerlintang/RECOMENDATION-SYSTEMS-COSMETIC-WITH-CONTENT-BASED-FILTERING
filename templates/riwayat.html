@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="py-5 bg-danger-subtle">
+  <div class="container py-5">
+    <div class="card">
+      <div class="card-header bg-warning-subtle">
+        <h6>Riwayat Rekomendasi</h6>
+      </div>
+      <div class="card-body">
+        <table class="table table-bordered table-sm table-responsive">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tanggal</th>
+              <th>Pilihan Kategori Produk</th>
+              <th>Pilihan Jenis Kulit</th>
+              <th>Pilihan Warna Kulit</th>
+              <th>Rekomendasi</th>
+              <th>Opsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in riwayat %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r.tanggal }}</td>
+              <td>{{ r.pilihan_kategori_produk }}</td>
+              <td>{{ r.pilihan_jenis_kulit }}</td>
+              <td>{{ r.pilihan_warna_kulit }}</td>
+              <td>{{ r.rekomendasi }}</td>
+              <td>
+                <a href="{{ url_for('riwayat_detail', id=r.id_riwayat) }}" class="btn btn-info btn-sm">Detail</a>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center">Belum ada riwayat.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

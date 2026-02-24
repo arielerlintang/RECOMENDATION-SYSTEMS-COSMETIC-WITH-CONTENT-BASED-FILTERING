@@ -1,0 +1,169 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<main class="bg-danger-subtle">
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-md-12">
+        {% set kategori_list = [
+          'Lip Glasting', 'Lip Cream', 'Lip Mousse', 'Lip Tint', 'Lip Glazed',
+          'Lipstick', 'BB Tint', 'Cushion', 'Skintint', 'Foundation',
+          'Bedak Tabur', 'Bedak Padat', 'Primer Gel', 'Primer Cream',
+          'Blush On', 'Maskara', 'Eyeshadow', 'Pensil Alis', 'Gel Alis', 'BB Cream'
+          ] %}
+
+          {%
+           set jenis_list = ['Semua Jenis Kulit', 'Normal', 'Kering', 'Berminyak', 'Kombinasi'] 
+           %}
+           {% 
+            set warna_list = ['Cerah', 'Kuning Langsat', 'Sawo Matang', 'Gelap', 'Semua Warna Kulit'] 
+            %}
+
+            <form method="post" class="card shadow-sm p-4 border-0 mb-5 border-top border-3 border-warning">
+              <h4 class="mb-4 text-danger">🔍 Periksa Rekomendasi Kosmetik</h4>
+
+              <div class="mb-4">
+                <h5 class="mb-2 text-secondary">1. Kategori Produk</h5>
+                <div class="row">
+                  {% for k in kategori_list %}
+                  <div class="col-md-4 col-sm-6">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="kategori_produk[]" value="{{ k }}"
+                      {% if kategori_terpilih and k in kategori_terpilih %}checked{% endif %}>
+                      <label class="form-check-label">{{ k }}</label>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <h5 class="mb-2 text-secondary">2. Jenis Kulit</h5>
+                <div class="row">
+                  {% for j in jenis_list %}
+                  <div class="col-md-3 col-sm-6">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="jenis_kulit[]" value="{{ j }}"
+                      {% if jenis_terpilih and j in jenis_terpilih %}checked{% endif %}>
+                      <label class="form-check-label">{{ j }}</label>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <h5 class="mb-2 text-secondary">3. Warna Kulit</h5>
+                <div class="row">
+                  {% for w in warna_list %}
+                  <div class="col-md-3 col-sm-6">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="warna_kulit[]" value="{{ w }}"
+                      {% if warna_terpilih and w in warna_terpilih %}checked{% endif %}>
+                      <label class="form-check-label">{{ w }}</label>
+                    </div>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="text-end">
+                <button type="submit" class="btn btn-danger px-4">🔎 Cek Rekomendasi</button>
+              </div>
+            </form>
+
+
+            {% if hasil %}
+            <hr>
+            <h5>📌 Pilihan Anda</h5>
+            <ul>
+              <li><strong>Kategori:</strong> {{ kategori_terpilih|join(', ') }}</li>
+              <li><strong>Jenis Kulit:</strong> {{ jenis_terpilih|join(', ') }}</li>
+              <li><strong>Warna Kulit:</strong> {{ warna_terpilih|join(', ') }}</li>
+            </ul>
+
+            <!-- <h5 class="mt-4">🔍 Perhitungan Cosine Similarity</h5> -->
+          <!-- <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>No</th>
+                <th>Produk</th>
+                <th>Detail Vektor</th>
+                <th>Similarity</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for h in perhitungan %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ h.produk }}</td>
+                <td>{{ h.detail }}</td>
+                <td>{{ h.score }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table> -->
+
+          <div class="card">
+            <div class="card-header bg-warning-subtle">
+              Hasil Rekomendasi
+            </div>
+            <div class="card-body">
+              <table class="table table-striped table-bordered table-sm">
+                <thead class="table-light">
+                  <tr>
+                    <th>No</th>
+                    <th>Merek</th>
+                    <th>Kategori Produk</th>
+                    <th>Jenis Kulit</th>
+                    <th>Warna Kulit</th>
+                    <th>Varian Produk</th>
+                    <th>Hasil Akhir</th>
+                    <th>Tekstur</th>
+                    <th>Undertone</th>
+                    <th>Harga</th>
+                    <!-- <th>Terjual / Bulan</th>
+                    <th>Skor</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for r in hasil[:5] %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ r.merek }}</td>
+                    <td>{{ r.kategori_produk }}</td>
+                    <td>{{ r.jenis_kulit }}</td>
+                    <td>{{ r.warna_kulit }}</td>
+                    <td>{{ r.varian_produk }}</td>
+                    <td>{{ r.hasil_akhir }}</td>
+                    <td>{{ r.tekstur }}</td>
+                    <td>{{ r.undertone }}</td>
+                    <td>Rp{{ "{:,}".format(r.harga|int) }}</td>
+                    <!-- <td>{{ r.terjual_per_bulan }}</td>
+                    <td>{{ r.score }}</td> -->
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <form method="post">
+            {% for k in kategori_terpilih %}
+            <input type="hidden" name="kategori_produk[]" value="{{ k }}">
+            {% endfor %}
+            {% for j in jenis_terpilih %}
+            <input type="hidden" name="jenis_kulit[]" value="{{ j }}">
+            {% endfor %}
+            {% for w in warna_terpilih %}
+            <input type="hidden" name="warna_kulit[]" value="{{ w }}">
+            {% endfor %}
+            <input type="hidden" name="simpan" value="ya">
+            <button type="submit" class="btn btn-success mt-3" onclick="return confirm('Hanya 3 Rekomendasi Teratas yang akan disimpan ?')">Simpan Riwayat</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </main>
+
+  {% endblock %}

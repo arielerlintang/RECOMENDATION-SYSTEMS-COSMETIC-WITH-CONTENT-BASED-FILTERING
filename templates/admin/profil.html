@@ -1,0 +1,28 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+
+<div class="card my-3">
+    <div class="card-header text white bg-primary">
+<h6>Profil</h6>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control" value="{{ admin[1] }}" readonly disabled>
+            </div>
+            <div class="mb-3">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" value="">
+                <span class="text-danger">Jika tidak diubah maka kosongkan</span>
+            </div>
+            <div class="mb-3">
+                <label>Nama</label>
+                <input type="text" name="nama" class="form-control" value="{{ admin[3] }}">
+            </div>
+            <button class="btn btn-primary">Ubah Profil</button>
+        </form>
+    </div>
+
+
+    {%endblock%}

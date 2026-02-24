@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container py-4">
+  <div class="card mb-4">
+    <div class="card-header bg-danger-subtle">
+      <h5>📝 Detail Riwayat</h5>
+    </div>
+    <div class="card-body">
+      <p><strong>Tanggal:</strong> {{ riwayat.tanggal }}</p>
+      <p><strong>Kategori Produk:</strong> {{ riwayat.pilihan_kategori_produk }}</p>
+      <p><strong>Jenis Kulit:</strong> {{ riwayat.pilihan_jenis_kulit }}</p>
+      <p><strong>Warna Kulit:</strong> {{ riwayat.pilihan_warna_kulit }}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-secondary text-white">
+      <h6>🎯 Detail Rekomendasi</h6>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered table-sm">
+        <thead class="table-light">
+          <tr>
+            <th>No</th>
+            <th>Merek</th>
+            <th>Kategori Produk</th>
+            <th>Jenis Kulit</th>
+            <th>Warna Kulit</th>
+            <th>Varian Produk</th>
+            <th>Hasil Akhir</th>
+            <th>Tekstur</th>
+            <th>Undertone</th>
+            <th>Harga</th>
+            <th>Terjual/Bulan</th>
+            <th>Skor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in detail %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r.merek }}</td>
+            <td>{{ r.kategori_produk }}</td>
+            <td>{{ r.jenis_kulit }}</td>
+            <td>{{ r.warna_kulit }}</td>
+            <td>{{ r.varian_produk }}</td>
+            <td>{{ r.hasil_akhir }}</td>
+            <td>{{ r.tekstur }}</td>
+            <td>{{ r.undertone }}</td>
+            <td>Rp{{ "{:,}".format(r.harga|int) }}</td>
+            <td>{{ r.terjual_per_bulan }}</td>
+            <td>{{ r.skor }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

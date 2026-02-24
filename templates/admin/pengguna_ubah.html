@@ -1,0 +1,41 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="card">
+    <div clas="card-header bg-primary text-white"><h6>Ubah Pengguna</h6></div>
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="username" value="{{ pengguna['username'] }}" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>password</label>
+                <input type="text" name="password" value="{{ pengguna['password'] }}" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label>Nama</label>
+                <input type="text" name="nama" class="form-control" value="{{ pengguna['nama'] }}">
+            </div>
+            <div class="mb-3">
+                <label>No Whatsapp</label>
+                <input type="text" name="no_wa" class="form-control" value="{{ pengguna['no_wa'] }}">
+            </div>
+            <div class="mb-3">
+                <label>Alamat</label>
+                <textarea class="form-control" name="alamat">{{ pengguna['alamat'] }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label>Jenis</label>
+                <select class="form-control" name="jenis">
+                    <option value="remaja" {{ 'selected' if pengguna['jenis'] == 'remaja' else '' }}>remaja</option>
+                    <option value="dewasa" {{ 'selected' if pengguna['jenis'] == 'dewasa' else '' }}>dewasa</option>
+                    <option value="anak" {{ 'selected' if pengguna['jenis'] == 'anak' else '' }}>anak</option>
+
+                </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Simpan</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
